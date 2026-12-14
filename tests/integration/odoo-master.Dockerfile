@@ -1,7 +1,7 @@
 # Odoo master (next, unreleased version) for the early-warning integration run.
 # Upgrades the stable image in place with the latest nightly .deb from nightly.odoo.com.
 # The .deb is checked against the SHA-256 in the matching .changes file.
-FROM odoo:20.0@sha256:c7352c766b245b3c0e5c7b7a57e7660dde3265872be9566870d44bdb974f44cf
+FROM odoo:20.0@sha256:d6055b1c76fab523e9e441c8ce89d8392c634a18f28f604ad4b4d89c9dcff11b
 
 USER root
 ARG NIGHTLY_URL=https://nightly.odoo.com/master/nightly/deb
