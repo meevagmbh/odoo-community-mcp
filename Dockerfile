@@ -9,7 +9,7 @@
 FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
 
 # --- build: resolve the locked dependencies into a self-contained venv -------
-FROM cgr.dev/chainguard/python:latest-dev@sha256:1689a3c901b8161dc118eca7fce9c0705fdd92c7b2ee373a27d229fcabe79fee AS build
+FROM cgr.dev/chainguard/python:latest-dev@sha256:8aa291043c782ef184f3a7a1a68ce5c61f39d9e5b6d260d5dcb811a67c45e4b4 AS build
 
 USER root
 COPY --from=uv /uv /usr/local/bin/uv
@@ -29,7 +29,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
  && /app/.venv/bin/python -c "import odoo_mcp.app"
 
 # --- runtime ------------------------------------------------------------------
-FROM cgr.dev/chainguard/python:latest@sha256:996acbcf4149df29073e8063aa0fe504f548eb019c37b80828d1465f9dfdbb54
+FROM cgr.dev/chainguard/python:latest@sha256:b91f343e7b7d70766c787f70eec6c569cbe41113381e04fe40477ed2afd86632
 
 LABEL org.opencontainers.image.title="odoo-community-mcp" \
       org.opencontainers.image.description="Stateless MCP gateway for Odoo 19+ (per-user API key pass-through)" \
