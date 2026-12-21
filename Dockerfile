@@ -6,10 +6,10 @@
 # - works with a read-only root filesystem and all capabilities dropped
 # Build and runtime bases must ship the same Python minor; Dependabot updates them together.
 
-FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 # --- build: resolve the locked dependencies into a self-contained venv -------
-FROM cgr.dev/chainguard/python:latest-dev@sha256:8aa291043c782ef184f3a7a1a68ce5c61f39d9e5b6d260d5dcb811a67c45e4b4 AS build
+FROM cgr.dev/chainguard/python:latest-dev@sha256:db6cb493d69285a0f262ada9c15f64374b82ccd9506752384dd5a74c8b704abe AS build
 
 USER root
 COPY --from=uv /uv /usr/local/bin/uv
@@ -29,7 +29,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
  && /app/.venv/bin/python -c "import odoo_mcp.app"
 
 # --- runtime ------------------------------------------------------------------
-FROM cgr.dev/chainguard/python:latest@sha256:b91f343e7b7d70766c787f70eec6c569cbe41113381e04fe40477ed2afd86632
+FROM cgr.dev/chainguard/python:latest@sha256:7eb1dd3d8c89dddc1d6076cd6e200ee8b25dcbc2e4090ba02845f70f0bb39c5a
 
 LABEL org.opencontainers.image.title="odoo-community-mcp" \
       org.opencontainers.image.description="Stateless MCP gateway for Odoo 19+ (per-user API key pass-through)" \
